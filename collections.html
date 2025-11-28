@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PaintView - Collections</title>
+  <!-- Elegant Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300&display=swap" rel="stylesheet">
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* ====== Sidebar ====== */
+    .sidebar {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background-color: #111;
+      overflow-x: hidden;
+      transition: 0.4s;
+      padding-top: 60px;
+      z-index: 999;
+    }
+
+    .sidebar a {
+      padding: 12px 24px;
+      text-decoration: none;
+      font-size: 1.2rem;
+      color: #f1f1f1;
+      display: block;
+      transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+      background-color: #575757;
+    }
+
+    .openbtn {
+      font-size: 24px;
+      cursor: pointer;
+      background-color: transparent;
+      border: none;
+      color: #111;
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 1000;
+    }
+
+    /* ====== Page Header ====== */
+    header {
+      text-align: center;
+      padding: 60px 20px 20px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin: 0;
+      color: #222;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      color: #555;
+    }
+
+    /* ====== Collections Grid ====== */
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      padding: 40px;
+    }
+
+    .collection-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .collection-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .collection-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .collection-info {
+      padding: 15px;
+      text-align: center;
+    }
+
+    .collection-info h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin: 0;
+      color: #222;
+    }
+
+    /* ====== Footer ====== */
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== Sidebar Toggle Button ====== -->
+  <button class="openbtn" onclick="toggleSidebar()">☰</button>
+
+  <!-- ====== Sidebar ====== -->
+  <div id="mySidebar" class="sidebar">
+    <a href="index.html">Home</a>
+    <a href="artist.html">Artist</a>
+    <a href="collections.html">Collections</a>
+    <a href="favourites.html">Favourites</a>
+    <a href="about.html">About</a>
+  </div>
+
+  <!-- ====== Page Header ====== -->
+  <header>
+    <h1>Art Collections</h1>
+    <p>Explore curated drawings, portraits, and sketches</p>
+  </header>
+
+  <!-- ====== Collections Grid ====== -->
+  <section class="collections-grid">
+    <div class="collection-card">
+      <img src="https://cdn.pixabay.com/photo/2013/01/05/21/02/art-74050_1280.jpg" alt="Renaissance potrait">
+      <div class="collection-info"><h2>Renaissance potrait</h2></div>
+    </div>
+
+    <div class="collection-card">
+      <img src="https://static.toiimg.com/thumb/110245147.jpg?imgsize=1373021&photoid=110245147&width=375&height=210&resizemode=75" alt="Portrait Painting">
+      <div class="collection-info"><h2>Portrait Painting</h2></div>
+    </div>
+
+    <div class="collection-card">
+      <img src="https://www.shutterstock.com/image-illustration/oil-painting-conceptual-abstract-picture-260nw-1445018480.jpg" alt="Watercolor Art">
+      <div class="collection-info"><h2>Watercolor Art</h2></div>
+    </div>
+
+    <div class="collection-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2TkppNgu6o4rchG5uvalNBsv3k5APaLXtgg&s" alt="Charcoal Drawing">
+      <div class="collection-info"><h2>Charcoal Drawing</h2></div>
+    </div>
+
+    <div class="collection-card">
+      <img src="https://cdn.magicdecor.in/com/2025/07/21184007/Equinova-Vivid-Horse-of-a-Thousand-Hues-Mural-320x320.jpg" alt="Abstract Portrait">
+      <div class="collection-info"><h2>Abstract Portrait</h2></div>
+    </div>
+
+    <div class="collection-card">
+      <img src="https://cdn.magicdecor.in/com/2024/04/18123241/AdobeStock_422037208_Editorial_Use_Only-scaled.jpeg" alt="Ink Illustration">
+      <div class="collection-info"><h2>Ink Illustration</h2></div>
+    </div>
+
+    <div class="collection-card">
+      <img src="https://img.artpal.com/948932/30-22-3-7-0-16-3m.jpg" alt="Realistic Portrait">
+      <div class="collection-info"><h2>Realistic Portrait</h2></div>
+    </div>
+
+    <div class="collection-card">
+      <img src="https://webneel.com/daily/sites/default/files/images/daily/06-2022/portrait-oil-painting-woman-stefan-todorov.jpg" alt="Oil Painting">
+      <div class="collection-info"><h2>Oil Painting</h2></div>
+    </div>
+  </section>
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    <p>&copy; 2025 PaintView. All rights reserved.</p>
+  </footer>
+
+  <!-- ====== JavaScript ====== -->
+  <script>
+    // Sidebar toggle
+    function toggleSidebar() {
+      const sidebar = document.getElementById("mySidebar");
+      if (sidebar.style.width === "250px") {
+        sidebar.style.width = "0";
+      } else {
+        sidebar.style.width = "250px";
+      }
+    }
+  </script>
+</body>
+</html>

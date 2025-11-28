@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PaintView - Artists</title>
+  <!-- Elegant Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300&display=swap" rel="stylesheet">
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    /* ====== Sidebar ====== */
+    .sidebar {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background-color: #111;
+      overflow-x: hidden;
+      transition: 0.4s;
+      padding-top: 60px;
+      z-index: 999;
+    }
+
+    .sidebar a {
+      padding: 12px 24px;
+      text-decoration: none;
+      font-size: 1.2rem;
+      color: #f1f1f1;
+      display: block;
+      transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+      background-color: #575757;
+    }
+
+    .openbtn {
+      font-size: 24px;
+      cursor: pointer;
+      background-color: transparent;
+      border: none;
+      color: #111;
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 1000;
+    }
+
+    /* ====== Page Header ====== */
+    header {
+      text-align: center;
+      padding: 60px 20px 20px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin: 0;
+      color: #222;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      color: #555;
+    }
+
+    /* ====== Artist Grid ====== */
+    .artist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      padding: 40px;
+    }
+
+    .artist-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .artist-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .artist-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .artist-info {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .artist-info h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin: 0;
+      color: #222;
+    }
+
+    .artist-info p {
+      font-size: 0.95rem;
+      color: #666;
+      margin-top: 8px;
+    }
+
+    /* ====== Footer ====== */
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== Sidebar Toggle Button ====== -->
+  <button class="openbtn" onclick="toggleSidebar()">☰</button>
+
+  <!-- ====== Sidebar ====== -->
+  <div id="mySidebar" class="sidebar">
+    <a href="index.html">Home</a>
+    <a href="artist.html">Artist</a>
+    <a href="collections.html">Collections</a>
+    <a href="favourites.html">Favourites</a>
+    <a href="about.html">About</a>
+  </div>
+
+  <!-- ====== Page Header ====== -->
+  <header>
+    <h1>Featured Artists</h1>
+    <p>Celebrating creativity and talent from around the world</p>
+  </header>
+
+  <!-- ====== Artist Grid ====== -->
+  <section class="artist-grid">
+    <!-- Artist Card Example -->
+    <div class="artist-card">
+      <img src="https://media.gettyimages.com/id/51246878/photo/circa-1510-italian-artist-architect-engineer-and-scientist-leonardo-da-vinci.jpg?s=612x612&w=gi&k=20&c=uJzoaEcaIFMEzF2OeDoftV9t-nWwWs5uyKO5BuCq-pk=" alt="Artist 1">
+      <div class="artist-info">
+        <h2>Leonardo da Vinci</h2>
+        <p>Well known for his famous Mona Lisa painting.</p>
+      </div>
+    </div>
+
+    <div class="artist-card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Pablo_picasso_1.jpg/250px-Pablo_picasso_1.jpg" alt="Artist 2">
+      <div class="artist-info">
+        <h2>Pablo Picasso</h2>
+        <p>Influential and prolific artist of the 20th century.</p>
+      </div>
+    </div>
+
+    <div class="artist-card">
+      <img src="https://upload.wikimedia.org/wikipedia/en/d/d8/Jaminiroy.jpg" alt="Artist 3">
+      <div class="artist-info">
+        <h2>Jamini Roy</h2>
+        <p>Western art styles to create modern Indian aesthetics.</p>
+      </div>
+    </div>
+
+    <div class="artist-card">
+      <img src="https://artmost.store/wp-content/uploads/2022/09/Alina-foto-300x300.jpg" alt="Artist 4">
+      <div class="artist-info">
+        <h2>O'Dwyer Alina</h2>
+        <p>Photorealistic painter capturing human emotions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    <p>&copy; 2025 PaintView. All rights reserved.</p>
+  </footer>
+
+  <!-- ====== JavaScript ====== -->
+  <script>
+    // Sidebar toggle
+    function toggleSidebar() {
+      const sidebar = document.getElementById("mySidebar");
+      if (sidebar.style.width === "250px") {
+        sidebar.style.width = "0";
+      } else {
+        sidebar.style.width = "250px";
+      }
+    }
+  </script>
+</body>
+</html>
